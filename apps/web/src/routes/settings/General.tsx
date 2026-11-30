@@ -4,7 +4,6 @@ import {
   DEFAULT_ACCESS,
   type AccessMode,
 } from "@caveman-app/ui/components/access-picker";
-import { Button } from "@caveman-app/ui/components/button";
 import {
   Select,
   SelectContent,
@@ -221,12 +220,19 @@ export function GeneralSettings() {
       <SettingsCard title="Credits & licenses">
         <SettingRow
           label="Open-source credits"
-          description="Built with T3 Code, MonoCode, Pi, and other open-source projects."
-        >
-          <Button variant="outline" onClick={showOpenSourceCredits}>
-            View credits
-          </Button>
-        </SettingRow>
+          description={
+            <>
+              Built with T3 Code, MonoCode, Pi, and other open-source projects.{" "}
+              <button
+                type="button"
+                onClick={showOpenSourceCredits}
+                className="text-foreground underline-offset-2 hover:underline"
+              >
+                View credits
+              </button>
+            </>
+          }
+        />
       </SettingsCard>
     </>
   );

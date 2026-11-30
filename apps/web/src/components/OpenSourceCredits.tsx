@@ -6,6 +6,7 @@ import { Icon, ArrowUpRight01Icon } from "@caveman-app/ui/icons/huge";
 import { modalMotion, overlayMotion } from "@caveman-app/ui/motion";
 import * as Dialog from "@radix-ui/react-dialog";
 import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router";
 
 export const OPEN_SOURCE_CREDITS_EVENT = "caveman:open-source-credits";
 
@@ -106,12 +107,24 @@ export const NOTICES_URL =
 
 export function OpenSourceCredits() {
   const [open, setOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const onOpen = () => setOpen(true);
     window.addEventListener(OPEN_SOURCE_CREDITS_EVENT, onOpen);
     return () => window.removeEventListener(OPEN_SOURCE_CREDITS_EVENT, onOpen);
   }, []);
+
+  // /settings/general?credits=1 (Help > Open-Source Credits while the window is still loading).
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    if (params.get("credits") !== "1") return;
+    queueMicrotask(() => setOpen(true));
+    params.delete("credits");
+    const nextSearch = params.toString();
+    void navigate(`${location.pathname}${nextSearch ? `?${nextSearch}` : ""}`, { replace: true });
+  }, [location.pathname, location.search, navigate]);
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>

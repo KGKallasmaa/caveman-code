@@ -399,7 +399,7 @@ function openWhatsNew(): void {
 
 function openOpenSourceCredits(): void {
   const win = showWindow();
-  if (win.webContents.isLoadingMainFrame()) return navigate("/settings/general");
+  if (win.webContents.isLoadingMainFrame()) return navigate("/settings/general?credits=1");
   void win.webContents.executeJavaScript(
     `window.dispatchEvent(new Event("caveman:open-source-credits"))`,
   );

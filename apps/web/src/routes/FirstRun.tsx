@@ -110,19 +110,22 @@ export function FirstRunGate() {
   if (firstRun && !begun && status === "connected") setBegun(true);
   if (firstRun)
     return (
-      <Suspense fallback={null}>
-        <Onboarding
-          // A packaged app requires the account; a development build, the smoke test and E2E may skip it.
-          signIn={window.cavemanDesktop?.packaged === true ? "required" : "optional"}
-          onDone={(end) => {
-            localStorage.setItem(DISMISSED_KEY, "1");
-            // Start on a first task opens its chat and nothing more; the tour runs only for Show me around (a project).
-            if (end !== null && "project" in end) startTour();
-            setDismissed(true);
-            void openFirstRunEnd(end);
-          }}
-        />
-      </Suspense>
+      <>
+        <Suspense fallback={null}>
+          <Onboarding
+            // A packaged app requires the account; a development build, the smoke test and E2E may skip it.
+            signIn={window.cavemanDesktop?.packaged === true ? "required" : "optional"}
+            onDone={(end) => {
+              localStorage.setItem(DISMISSED_KEY, "1");
+              // Start on a first task opens its chat and nothing more; the tour runs only for Show me around (a project).
+              if (end !== null && "project" in end) startTour();
+              setDismissed(true);
+              void openFirstRunEnd(end);
+            }}
+          />
+        </Suspense>
+        <OpenSourceCredits />
+      </>
     );
   // What's new, ⌘K, the ? sheet and the runtime's link notice sit above the shell and Settings alike.
   return (
